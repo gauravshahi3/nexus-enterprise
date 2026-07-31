@@ -1,0 +1,35 @@
+nexus-enterprise/
+├── .github/
+│   └── workflows/
+│       └── ci.yml
+├── api-gateway/
+│   ├── Dockerfile
+│   └── src/
+│       └── main.py
+├── core-service/
+│   ├── Dockerfile
+│   └── src/
+│       └── main.py
+├── infrastructure/
+│   ├── terraform/
+│   └── k8s/
+│       └── deployment.yaml
+├── docker-compose.yml
+version: '3.8'
+
+services:
+  api-gateway:
+    build: ./api-gateway
+    ports:
+      - "8000:8000"
+    environment:
+      - CORE_SERVICE_URL=http://core-service:8001
+    depends_on:
+      - core-service
+
+  core-service:
+    build: ./core-service
+    ports:
+      - "8001:8001"
+    environment:
+      - ENV=development└── README.md
